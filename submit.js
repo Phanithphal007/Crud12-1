@@ -3,6 +3,9 @@ const formInput = document.querySelector('.form-input');
 
 const AddStudent = () => {
     formInput.classList.remove('d-none')
+     btnSave.classList.remove("btn-warning")
+    btnSave.classList.add("btn-primary")
+    btnSave.textContent="Save Student";
 
 }
 const closeForm = () => {
@@ -14,10 +17,34 @@ const email = document.querySelector('.email');
 const password = document.querySelector('.password');
 const tableRow = document.querySelector('.tableRow');
 const  btnSave=document.querySelector('.btn-save')
+let RowTable=null;
+const Update= (button) => {
+     btnSave.classList.remove("btn-primary")
+    btnSave.classList.add("btn-warning")
+    btnSave.textContent="Update Student";
+    RowTable=button.closest('tr')
+    formInput.classList.remove('d-none')
+    idForm.value=button.closest('tr').children[0].textContent
+    username.value=button.closest('tr').children[1].textContent
+    email.value=button.closest('tr').children[2].textContent
+    password.value=button.closest('tr').children[3].textContent
+    console.log(RowTable)
+    
+
+}
 const SubmitForm = (e) => {
-    btnSave.classList.remove("btn-warning")
-    btnSave.classList.add("btn-primary")
-    btnSave.textContent="Save Student";
+   if(RowTable !== null){
+     e.preventDefault()
+   
+   
+    RowTable.children[0].textContent=idForm.value
+    RowTable.children[1].textContent=username.value
+    RowTable.children[2].textContent=email.value
+    RowTable.children[3].textContent=password.value
+    RowTable=null;
+    
+   }else{
+ 
     e.preventDefault();
     
     let arrayTable = [];
@@ -46,22 +73,11 @@ const SubmitForm = (e) => {
         tableRow.innerHTML = tableRow.innerHTML + tr;
     })
     formInput.reset()
+   }
 }
 
-const Update= (button) => {
-    btnSave.textContent="Update Student";
-  
-    btnSave.classList.add("btn-warning")
-    formInput.classList.remove('d-none')
-    idForm.value=button.closest('tr').children[0].textContent
-    username.value=button.closest('tr').children[1].textContent
-    email.value=button.closest('tr').children[2].textContent
-    password.value=button.closest('tr').children[3].textContent
-    button.closest('tr').remove();
 
-    
 
-}
 const Delete=(button)=>{
   button.closest('tr').remove()
 }
