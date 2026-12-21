@@ -50,13 +50,15 @@ const SubmitForm = (e) => {
 
 const Update= (button) => {
     btnSave.textContent="Update Student";
+  
     btnSave.classList.add("btn-warning")
     formInput.classList.remove('d-none')
     idForm.value=button.closest('tr').children[0].textContent
     username.value=button.closest('tr').children[1].textContent
     email.value=button.closest('tr').children[2].textContent
     password.value=button.closest('tr').children[3].textContent
-    formInput.reset()
+    button.closest('tr').remove();
+
     
 
 }
