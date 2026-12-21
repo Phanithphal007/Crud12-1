@@ -29,9 +29,16 @@
                         <th>ACTION</th>
                     </tr>
                     <tbody class="tableRow">
-                       
-
-
+                        <tr>
+                            <td>${row.re_id}</td>
+                            <td>${row.re_name}</td>
+                            <td>${row.re_em}</td>
+                            <td>${row.re_pw}</td>
+                            <td class="d-flex justify-content-center gap-4">
+                                <button onclick="Update(this)" class="btn btn-warning">Update</button>
+                                <button onclick="Delete(this)" class="btn btn-danger">Delete</button>
+                            </td>
+                        </tr>
 
 
                     </tbody>
@@ -49,7 +56,7 @@
             <input class="email form-control" type="email" placeholder="Enter Email">
             <label for="">Password</label>
             <input class=" password form-control" type="password" placeholder="Enter Password">
-            <button onclick="closeForm()"  class="btn btn-save btn-primary w-100 mt-3">Save Student </button>
+            <button onclick="closeForm()" class="btn btn-save btn-primary w-100 mt-3">Save Student </button>
 
 
         </form>

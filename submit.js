@@ -38,7 +38,7 @@ const SubmitForm = (e) => {
                         <td >${row.re_pw}</td>
                         <td class="d-flex justify-content-center gap-4">
                             <button onclick="Update(this)"  class="btn btn-warning">Update</button>
-                            <button class="btn btn-danger">Delete</button>
+                            <button onclick="Delete(this)" class="btn btn-danger">Delete</button>
                         </td>
          </tr>
                     
@@ -59,4 +59,7 @@ const Update= (button) => {
     formInput.reset()
     
 
+}
+const Delete=(button)=>{
+  button.closest('tr').remove()
 }
